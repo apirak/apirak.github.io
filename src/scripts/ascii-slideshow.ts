@@ -1,4 +1,4 @@
-type Slide = { src: string; page: string; credit: string; title: string; detail: string; alt: string };
+type Slide = { src: string; page: string; credit: string; title: string; detail: string; alt: string; crop: [number, number, number, number]; tone: "edges" | "light" };
 type Glyph = { x: number; y: number; char: string; shade: number };
 
 const host = document.querySelector<HTMLElement>("[data-ascii-slideshow]");
@@ -44,19 +44,36 @@ if (host) {
     const ctx = offscreen.getContext("2d", { willReadFrequently: true });
     if (!ctx) return [];
     if (image) {
-      const scale = Math.max(columns / image.naturalWidth, rows / image.naturalHeight);
-      const width = image.naturalWidth * scale;
-      const height = image.naturalHeight * scale;
+      const [sx, sy, sw, sh] = slides[index].crop;
+      const gridRatio = (sw / sh) * (cellHeight / cellWidth);
+      const availableColumns = columns - 8;
+      const availableRows = rows - 4;
+      const width = Math.min(availableColumns, availableRows * gridRatio);
+      const height = width / gridRatio;
+      const drawX = (columns - width) / 2;
+      const drawY = (rows - height) / 2;
       try {
-        ctx.drawImage(image, (columns - width) / 2, (rows - height) / 2, width, height);
+        ctx.fillStyle = slides[index].tone === "light" ? "#000" : "#fff";
+        ctx.fillRect(0, 0, columns, rows);
+        ctx.drawImage(image, sx, sy, sw, sh, drawX, drawY, width, height);
         const pixels = ctx.getImageData(0, 0, columns, rows).data;
         const glyphs: Glyph[] = [];
         for (let y = 0; y < rows; y++) for (let x = 0; x < columns; x++) {
+          const u = (x - drawX) / width;
+          const v = (y - drawY) / height;
+          if (u < 0 || u > 1 || v < 0 || v > 1) continue;
+          if (index === 0) {
+            const face = Math.hypot((u - .5) / .46, (v - .39) / .43) < 1;
+            const shoulders = v > .68 && Math.abs(u - .5) < .43;
+            if (!face && !shoulders) continue;
+          }
           const offset = (y * columns + x) * 4;
           const light = (pixels[offset] * .2126 + pixels[offset + 1] * .7152 + pixels[offset + 2] * .0722) / 255;
-          const shade = Math.max(0, Math.min(1, (.78 - light) * 1.45));
+          const shade = slides[index].tone === "light"
+            ? Math.max(0, Math.min(1, (light - .18) * 1.25))
+            : Math.max(0, Math.min(1, (.9 - light) * 1.35));
           const char = ramp[Math.min(ramp.length - 1, Math.floor(shade * ramp.length))];
-          if (char !== " " && shade > .16) glyphs.push({ x, y, char, shade });
+          if (char !== " " && shade > .12) glyphs.push({ x, y, char, shade });
         }
         return glyphs;
       } catch { /* A remote image without canvas access uses the drawn ASCII fallback below. */ }
@@ -84,7 +101,7 @@ if (host) {
     canvas.style.width = `${width}px`;
     canvas.style.height = `${height}px`;
     context.setTransform(dpr, 0, 0, dpr, 0, 0);
-    fontSize = width < 500 ? 9 : 11;
+    fontSize = width < 500 ? 8 : 9;
     cellWidth = fontSize * .64;
     cellHeight = fontSize * 1.16;
     columns = Math.min(105, Math.floor(width / cellWidth));
@@ -96,14 +113,15 @@ if (host) {
   function render(glyphs: Glyph[]) {
     if (!context) return;
     const { width, height } = screen.getBoundingClientRect();
-    context.fillStyle = "#19231e";
+    context.fillStyle = "#e9e6dc";
     context.fillRect(0, 0, width, height);
     context.font = `${fontSize}px "DM Mono", monospace`;
     context.textBaseline = "top";
     const offsetX = (width - columns * cellWidth) / 2;
     const offsetY = (height - rows * cellHeight) / 2;
     for (const glyph of glyphs) {
-      context.fillStyle = glyph.shade > .67 ? "#e9d7ac" : glyph.shade > .38 ? "#a9c5aa" : "#607d6c";
+      const value = Math.round(205 - glyph.shade * 180);
+      context.fillStyle = `rgb(${value}, ${value}, ${Math.round(value * .93)})`;
       context.fillText(glyph.char, offsetX + glyph.x * cellWidth, offsetY + glyph.y * cellHeight);
     }
   }
@@ -112,7 +130,7 @@ if (host) {
     const slide = slides[current];
     title.textContent = slide.title;
     detail.textContent = slide.detail;
-    credit.textContent = `ภาพ: ${slide.credit} ↗`;
+    credit.textContent = `${slide.tone === "light" ? "อ้างอิง" : "ภาพ"}: ${slide.credit} ↗`;
     credit.href = slide.page;
     count.textContent = `${String(current + 1).padStart(2, "0")} / ${String(slides.length).padStart(2, "0")}`;
     canvas.setAttribute("aria-label", slide.alt);

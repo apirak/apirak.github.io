@@ -4,26 +4,26 @@ import "../styles/king-geek.css";
 
 const photos = {
   hero: {
-    src: "/assets/image/king-geek/oak-ridge.jpg",
-    page: "https://commons.wikimedia.org/wiki/File:King_of_Thailand_Bhumibol_Adulyadej_with_Photographers_ORNL_1960_Oak_Ridge_(13424704195).jpg",
-    credit: "Ed Westcott / Oak Ridge National Laboratory · Public domain",
-  },
-  jazz: {
-    src: "/assets/image/king-geek/jazz.jpg",
-    page: "https://commons.wikimedia.org/wiki/File:King-Bhumibol-Adulyadej-Thailand-with-Urbie-Green-Benny-Goodman-Jonah-Jones-and-Gene-Krupa-during-his-visit-to-the-US-1960.jpg",
+    src: "/assets/image/king-geek/portrait.jpg",
+    page: "https://commons.wikimedia.org/wiki/File:King_Bhumibol_Adulyadej_in_1969.jpg",
     credit: "U.S. National Archives · Public domain",
   },
+  jazz: {
+    src: "/assets/image/king-geek/saxophone-art.svg",
+    page: "https://commons.wikimedia.org/wiki/File:King-Bhumibol-Adulyadej-Thailand-with-Urbie-Green-Benny-Goodman-Jonah-Jones-and-Gene-Krupa-during-his-visit-to-the-US-1960.jpg",
+    credit: "ภาพประวัติศาสตร์ · U.S. National Archives",
+  },
   aerator: {
-    src: "/assets/image/king-geek/aerator.jpg",
-    page: "https://commons.wikimedia.org/wiki/File:Chaipattana_Aerator_13.JPG",
-    credit: "Hkgalbert · Public domain",
+    src: "/assets/image/king-geek/aerator-art.svg",
+    page: "https://www.chaipat.or.th/site-content/item/10366-2019-10-22-11-31-31.html",
+    credit: "ข้อมูลกังหันน้ำ · มูลนิธิชัยพัฒนา",
   },
 };
 
 const slides = [
-  { ...photos.hero, title: "ความอยากรู้พาไปไกล", detail: "เสด็จฯ เยือน Oak Ridge สหรัฐอเมริกา · ค.ศ. 1960", alt: "ในหลวงรัชกาลที่ 9 ระหว่างการเยือน Oak Ridge" },
-  { ...photos.aerator, title: "ความรู้กลายเป็นเครื่องมือ", detail: "กังหันน้ำชัยพัฒนา · งานออกแบบเพื่อบำบัดน้ำ", alt: "กังหันน้ำชัยพัฒนา" },
-  { ...photos.jazz, title: "ความสนใจไม่เคยมีขอบเขต", detail: "ทรงดนตรีแจ๊สกับ Benny Goodman · ค.ศ. 1960", alt: "ในหลวงรัชกาลที่ 9 ทรงดนตรีแจ๊ส" },
+  { ...photos.hero, title: "ความอยากรู้พาไปไกล", detail: "พระบรมฉายาลักษณ์ · ค.ศ. 1969", alt: "พระบรมฉายาลักษณ์ในหลวงรัชกาลที่ 9", crop: [190, 90, 480, 650], tone: "edges" },
+  { ...photos.aerator, title: "ความรู้กลายเป็นเครื่องมือ", detail: "กังหันน้ำชัยพัฒนา · ภาพประกอบแนวคิด", alt: "ภาพประกอบกังหันน้ำชัยพัฒนา", crop: [0, 0, 800, 800], tone: "light" },
+  { ...photos.jazz, title: "ความสนใจไม่เคยมีขอบเขต", detail: "ดนตรีแจ๊ส · แซกโซโฟน", alt: "ภาพประกอบแซกโซโฟน", crop: [0, 0, 800, 800], tone: "light" },
 ];
 
 const explorations = [
