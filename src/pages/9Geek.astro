@@ -1,0 +1,162 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import "../styles/king-geek.css";
+
+const photos = {
+  hero: {
+    src: "/assets/image/king-geek/oak-ridge.jpg",
+    page: "https://commons.wikimedia.org/wiki/File:King_of_Thailand_Bhumibol_Adulyadej_with_Photographers_ORNL_1960_Oak_Ridge_(13424704195).jpg",
+    credit: "Ed Westcott / Oak Ridge National Laboratory · Public domain",
+  },
+  jazz: {
+    src: "/assets/image/king-geek/jazz.jpg",
+    page: "https://commons.wikimedia.org/wiki/File:King-Bhumibol-Adulyadej-Thailand-with-Urbie-Green-Benny-Goodman-Jonah-Jones-and-Gene-Krupa-during-his-visit-to-the-US-1960.jpg",
+    credit: "U.S. National Archives · Public domain",
+  },
+  aerator: {
+    src: "/assets/image/king-geek/aerator.jpg",
+    page: "https://commons.wikimedia.org/wiki/File:Chaipattana_Aerator_13.JPG",
+    credit: "Hkgalbert · Public domain",
+  },
+};
+
+const slides = [
+  { ...photos.hero, title: "ความอยากรู้พาไปไกล", detail: "เสด็จฯ เยือน Oak Ridge สหรัฐอเมริกา · ค.ศ. 1960", alt: "ในหลวงรัชกาลที่ 9 ระหว่างการเยือน Oak Ridge" },
+  { ...photos.aerator, title: "ความรู้กลายเป็นเครื่องมือ", detail: "กังหันน้ำชัยพัฒนา · งานออกแบบเพื่อบำบัดน้ำ", alt: "กังหันน้ำชัยพัฒนา" },
+  { ...photos.jazz, title: "ความสนใจไม่เคยมีขอบเขต", detail: "ทรงดนตรีแจ๊สกับ Benny Goodman · ค.ศ. 1960", alt: "ในหลวงรัชกาลที่ 9 ทรงดนตรีแจ๊ส" },
+];
+
+const explorations = [
+  {
+    no: "01",
+    id: "rain",
+    category: "METEOROLOGY",
+    title: "อ่านฟ้า เพื่อเข้าใจฝน",
+    description: "จากปัญหาภัยแล้ง พระองค์ทรงศึกษาสภาพอากาศ กระแสลม และการก่อตัวของเมฆ ก่อนพัฒนาแนวทางฝนหลวงผ่านการทดลองและปรับปรุงอย่างต่อเนื่อง",
+    insight: "ความรู้เริ่มจากคำถามจริง และต้องผ่านการทดลองจริง",
+    source: "https://www.chaipat.or.th/concept-and-theory-development/artificial-rain.html",
+    sourceName: "มูลนิธิชัยพัฒนา · ฝนหลวง",
+  },
+  {
+    no: "02",
+    id: "soil",
+    category: "SOIL SCIENCE",
+    title: "แกล้งดิน เพื่อให้ดินกลับมาดี",
+    description: "แนวคิด ‘แกล้งดิน’ ทำให้ดินเปรี้ยวจัดด้วยวงจรเปียกและแห้ง เพื่อเข้าใจปฏิกิริยาของดิน แล้วทดลองวิธีฟื้นฟูให้กลับมาใช้เพาะปลูกได้",
+    insight: "เข้าใจปัญหาให้ถึงกลไก ก่อนรีบลงมือแก้",
+    source: "https://www.chaipat.or.th/site-content/item/295-ground.html",
+    sourceName: "มูลนิธิชัยพัฒนา · เรื่องดิน",
+  },
+  {
+    no: "03",
+    id: "water",
+    category: "ENGINEERING",
+    title: "สร้างเครื่องมือที่คนใช้ได้จริง",
+    description: "กังหันน้ำชัยพัฒนานำแนวคิดจาก ‘หลุก’ เครื่องวิดน้ำพื้นบ้าน มาพัฒนาเป็นเครื่องกลเติมอากาศสำหรับบำบัดน้ำเสียที่ผลิตและใช้งานได้ในประเทศ",
+    insight: "นวัตกรรมที่ดีไม่จำเป็นต้องซับซ้อน แต่ต้องตอบโจทย์",
+    source: "https://www.chaipat.or.th/site-content/item/10366-2019-10-22-11-31-31.html",
+    sourceName: "มูลนิธิชัยพัฒนา · กังหันน้ำชัยพัฒนา",
+  },
+  {
+    no: "04",
+    id: "observation",
+    category: "FIELD OBSERVATION",
+    title: "มองพื้นที่จริง ก่อนมองแผนงาน",
+    description: "แผนที่ กล้องถ่ายภาพ และดินสอ เป็นเครื่องมือที่ปรากฏในบันทึกการเสด็จฯ ลงพื้นที่ การสังเกตและเก็บข้อมูลช่วยให้เข้าใจชีวิตของผู้คนก่อนคิดหาทางออก",
+    insight: "ข้อมูลบนโต๊ะมีค่า แต่พื้นที่จริงบอกบริบทที่ขาดไป",
+    source: "https://www.finearts.go.th/storage/contents/file/TPAFyPSTef8Q0NE1u5KBUClqUVOZeAMin2bsBcr5.pdf#page=78",
+    sourceName: "กรมศิลปากร · หอจดหมายเหตุแห่งชาติ",
+  },
+];
+---
+
+<BaseLayout
+  title="ในหลวงรัชกาลที่ 9: ความ Geek ที่ลงมือทำ"
+  description="ชวนมองความใฝ่รู้ของในหลวงรัชกาลที่ 9 ผ่านฝน ดิน น้ำ และดนตรี และชวนคนรุ่นใหม่เรียนรู้อย่างลึกซึ้งในยุค AI"
+>
+  <div class="kg-page">
+    <div class="kg-shell">
+      <header class="kg-topbar">
+        <a class="kg-brand" href="/9Geek" aria-label="กลับสู่ต้นหน้า">GEEK <span>×</span> PURPOSE<span class="kg-brand-dot">.</span></a>
+        <nav aria-label="ส่วนต่าง ๆ ของหน้า">
+          <a href="#meaning">แนวคิด</a>
+          <a href="#explore">สำรวจ</a>
+          <a href="#takeaway">ชวนคิดต่อ</a>
+        </nav>
+        <a class="kg-top-link" href="/">เว็บไซต์หลัก ↗</a>
+      </header>
+
+      <main>
+        <section class="kg-hero" aria-labelledby="hero-title">
+          <div class="kg-hero-copy">
+            <p class="kg-eyebrow"><span class="kg-pulse"></span> A CURIOUS MIND CHANGES THE WORLD</p>
+            <h1 id="hero-title">ถ้าความ<span class="kg-highlight">Geek</span><br />คือความอยากรู้<br />ให้ถึงที่สุด</h1>
+            <p class="kg-hero-lead">คนไทยคนหนึ่งที่ผมนึกถึงทันที คือ<br /><strong>ในหลวงรัชกาลที่ 9</strong></p>
+            <p class="kg-hero-body">พระองค์ทรงสนพระราชหฤทัยหลายเรื่องอย่างลึกซึ้ง ตั้งคำถาม ลงพื้นที่ ศึกษา ทดลอง และนำความรู้ไปสร้างประโยชน์ให้ผู้คน นี่คือความ Geek ในความหมายที่ผมอยากชวนคนรุ่นใหม่มองเห็น</p>
+            <a class="kg-button" href="#meaning">เริ่มสำรวจแนวคิด <span aria-hidden="true">↘</span></a>
+          </div>
+          <figure class="kg-ascii-show" data-ascii-slideshow data-slides={JSON.stringify(slides)} aria-label="สไลด์โชว์ภาพ ASCII">
+            <div class="kg-ascii-screen"><canvas aria-label={slides[0].alt} role="img"></canvas><div class="kg-ascii-loading" data-ascii-loading>กำลังเรียงตัวอักษร…</div></div>
+            <figcaption class="kg-ascii-caption">
+              <div class="kg-ascii-words" aria-live="polite"><strong data-ascii-title>{slides[0].title}</strong><span data-ascii-detail>{slides[0].detail}</span><a data-ascii-credit href={slides[0].page} target="_blank" rel="noopener noreferrer">ภาพ: {slides[0].credit} ↗</a></div>
+              <div class="kg-ascii-controls"><span data-ascii-count>01 / 03</span><button type="button" data-ascii-prev aria-label="ภาพก่อนหน้า">←</button><button type="button" data-ascii-toggle aria-label="หยุดสไลด์โชว์">Ⅱ</button><button type="button" data-ascii-next aria-label="ภาพถัดไป">→</button></div>
+            </figcaption>
+          </figure>
+          <div class="kg-hero-index" aria-hidden="true">01 / AN IDEA WORTH SHARING</div>
+        </section>
+
+        <section class="kg-definition kg-section" id="meaning" aria-labelledby="meaning-title">
+          <div class="kg-section-label">01 — THE MINDSET</div>
+          <div class="kg-definition-content">
+            <p class="kg-kicker">GEEK, ในความหมายของเรา</p>
+            <h2 id="meaning-title">อยากรู้อะไร<br /><em>ก็ไปให้รู้จริง</em></h2>
+            <p>Geek ไม่จำเป็นต้องรู้ทุกเรื่อง หรือมีป้ายชื่อว่าเป็นผู้เชี่ยวชาญด้านใดด้านหนึ่ง แต่เมื่อเจอเรื่องที่สำคัญ เขาจะไม่หยุดแค่รู้ผิวเผิน เขาหาคำตอบ ตรวจสอบ ลองทำ และเรียนรู้จากผลที่เกิดขึ้น</p>
+            <div class="kg-formula" aria-label="วงจรการเรียนรู้"><span>สงสัย</span><b>→</b><span>ศึกษา</span><b>→</b><span>ทดลอง</span><b>→</b><span>ใช้ประโยชน์</span></div>
+          </div>
+        </section>
+
+        <section class="kg-ai kg-section" aria-labelledby="ai-title">
+          <div class="kg-ai-intro">
+            <div class="kg-section-label">02 — WHY IT MATTERS NOW</div>
+            <h2 id="ai-title">ในยุคที่ AI<br />ช่วยหาคำตอบได้เร็ว<br /><em>มนุษย์ยิ่งต้องถามให้ลึก</em></h2>
+          </div>
+          <div class="kg-ai-copy">
+            <p>AI ช่วยให้เราเริ่มเรียนรู้เรื่องใหม่ได้ง่ายขึ้น แต่การเลือกปัญหาที่ควรแก้ การลงไปดูบริบทจริง และการตัดสินว่าคำตอบนั้นใช้ได้กับผู้คนหรือไม่ ยังต้องอาศัยความใส่ใจและวิจารณญาณของเรา</p>
+            <p>แบบอย่างที่พระองค์ทรงทิ้งไว้จึงร่วมสมัยอย่างยิ่ง: ไม่ยึดติดกับขอบเขตวิชา เรียนรู้จากข้อมูลและพื้นที่จริง แล้วเชื่อมความรู้หลายด้านเพื่อทำให้ชีวิตคนดีขึ้น</p>
+            <span class="kg-ai-mark" aria-hidden="true">✳</span>
+          </div>
+        </section>
+
+        <section class="kg-explore kg-section" id="explore" aria-labelledby="explore-title">
+          <div class="kg-explore-head">
+            <div><div class="kg-section-label">03 — A LIFE OF CURIOSITY</div><h2 id="explore-title">ความ Geek<br /><em>ที่มองเห็นได้</em></h2></div>
+            <p>ตัวอย่างบางด้านที่สะท้อนการเรียนรู้อย่างจริงจัง และการเปลี่ยนความรู้เป็นงานที่เกิดประโยชน์</p>
+          </div>
+          <div class="kg-explore-list">
+            {explorations.map((item) => (
+              <article class="kg-explore-item" id={item.id}>
+                <span class="kg-item-no">{item.no}</span>
+                <div class="kg-item-main"><span class="kg-item-category">{item.category}</span><h3>{item.title}</h3><p>{item.description}</p><a href={item.source} target="_blank" rel="noopener noreferrer">อ่านข้อมูลจาก {item.sourceName} <span aria-hidden="true">↗</span></a></div>
+                <div class="kg-item-insight"><span>สิ่งที่เราเรียนรู้</span><strong>{item.insight}</strong></div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section class="kg-takeaway kg-section" id="takeaway" aria-labelledby="takeaway-title">
+          <div class="kg-section-label">04 — YOUR TURN</div>
+          <p class="kg-kicker">บทเรียนที่อยากส่งต่อ</p>
+          <h2 id="takeaway-title">เราไม่จำเป็นต้องเก่งทุกเรื่อง<br />แต่เราฝึกเป็นคนที่<br /><em>ไม่หยุดเรียนรู้</em>ได้</h2>
+          <p>เริ่มจากคำถามที่คุณอยากรู้จริงสักเรื่อง ใช้ AI ช่วยเปิดทาง แล้วออกไปตรวจสอบ ทดลอง และทำสิ่งที่มีประโยชน์กับคนอื่น ความ Geek แบบนี้เป็นของทุกคนได้</p>
+          <a class="kg-button kg-button-light" href="#hero-title">กลับไปอ่านอีกครั้ง <span aria-hidden="true">↑</span></a>
+        </section>
+      </main>
+
+      <footer class="kg-footer"><span>GEEK × PURPOSE · เรื่องเล่าจากความชื่นชมส่วนบุคคล</span><span>ภาพและข้อเท็จจริงมีแหล่งที่มาในแต่ละส่วน · <a href="/">apirak.com</a></span></footer>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  import "../scripts/ascii-slideshow.ts";
+</script>
