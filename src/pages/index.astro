@@ -102,7 +102,7 @@ const colors = ["blue", "gray", "green", "pink", "cream", "yellow"] as const;
                 style={`background-color: ${colorMap[colors[index % colors.length]]};`}
               >
                 {post.data.preview && (
-                  <a href={`/blog/${post.slug}`} class="block">
+                  <a href={`/blog/${post.id}`} class="block">
                     <div class="aspect-video overflow-hidden">
                       <Image
                         src={post.data.preview}
@@ -118,7 +118,7 @@ const colors = ["blue", "gray", "green", "pink", "cream", "yellow"] as const;
                 <div class="p-5 flex flex-col flex-1">
                   <h2 class="text-md font-bold mb-3" style="line-height: 1.4;">
                     <a
-                      href={`/blog/${post.slug}`}
+                      href={`/blog/${post.id}`}
                       class="hover:underline"
                       style="color: var(--color-text-primary);"
                     >
@@ -144,7 +144,7 @@ const colors = ["blue", "gray", "green", "pink", "cream", "yellow"] as const;
                       })}
                     </time>
                     <a
-                      href={`/blog/${post.slug}`}
+                      href={`/blog/${post.id}`}
                       class="font-medium"
                       style="color: var(--color-link-primary);"
                     >
