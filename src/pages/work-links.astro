@@ -11,6 +11,10 @@ const workspaces = [
   { name: "apirak.com", host: "apirakpanatkool", kind: "create", label: "THINK & CREATE", note: "พื้นที่ของไอเดียและการลงมือทำ", color: "peach" },
   { name: "Solidplan", host: "solidplan", kind: "grow", label: "PLAN & GROW", note: "พื้นที่ของการวางแผนและเติบโต", color: "sage" },
 ] as const;
+const sites = [
+  { domain: "apirak.com", property: "a72998p280969251" },
+  { domain: "uxth.co", property: "a101984643p566169479" },
+];
 const apps = [
   { name: "Lark", path: "", icon: "paper-plane", note: "เข้าสู่พื้นที่ทำงาน" },
   { name: "Base", path: "/base", icon: "table-cells-large", note: "ข้อมูลและโปรเจกต์" },
@@ -54,6 +58,27 @@ const apps = [
                 </li>
               ))}
             </ul>
+          </article>
+        ))}
+      </div>
+    </section>
+    <section class="analytics" aria-labelledby="analytics-title">
+      <div class="section-heading"><h2 id="analytics-title">Analytics</h2></div>
+      <div class="analytics-grid app-list">
+        {sites.map(({ domain, property }) => (
+          <article class="workspace">
+            <img src={`/assets/work-links/${domain}.jpg`} alt="" width="480" height="270" loading="lazy" />
+            <div class="app-text">
+              <h3>{domain}</h3>
+              <a href={`https://analytics.google.com/analytics/web/#/${property}/reports/intelligenthome?params=_u..nav%3Dmaui`} target="_blank" rel="noopener noreferrer" aria-label={`${domain} — Google Analytics (เปิดแท็บใหม่)`}>
+                Google Analytics
+                <Icon name="fa6-solid:arrow-up-right-from-square" class="external" />
+              </a>
+              <a href={`https://search.google.com/search-console?resource_id=sc-domain%3A${domain}`} target="_blank" rel="noopener noreferrer" aria-label={`${domain} — Google Search Console (เปิดแท็บใหม่)`}>
+                Google Search Console
+                <Icon name="fa6-solid:arrow-up-right-from-square" class="external" />
+              </a>
+            </div>
           </article>
         ))}
       </div>
@@ -103,6 +128,12 @@ const apps = [
   .app-list li:last-child { border-top: 1px dashed var(--color-border-light); margin-top: 6px; padding-top: 6px; }
   .link-note { display: flex; justify-content: center; align-items: baseline; gap: 8px; font-size: 12px; color: var(--color-text-muted); margin-top: 24px; text-align: center; }
   .link-note :global(svg) { width: 11px; height: 11px; flex: none; }
+  .analytics { margin-top: 40px; }
+  .analytics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 16px; padding: 0; }
+  .analytics-grid article { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 16px; }
+  .analytics-grid h3 { font-size: 16px; margin: 0 8px 4px; }
+  .analytics-grid a { font-size: 13px; min-height: 40px; padding: 8px; gap: 6px; justify-content: space-between; }
+  .analytics-grid img { width: 36%; height: auto; border-radius: 8px; border: 1px solid var(--color-border-light); }
   .signoff { display: flex; justify-content: center; align-items: center; gap: 10px; font-family: "Caveat", cursive; font-size: 23px; color: var(--color-text-muted); margin: 44px 0 24px; }
   .signoff span { font-family: sans-serif; color: #ac91c3; font-size: 25px; }
   :global([data-theme="dark"]) .workspace { --cover: #302a3c; --accent: #c6b3df; }
@@ -110,6 +141,10 @@ const apps = [
   :global([data-theme="dark"]) .sage { --cover: #27352c; --accent: #b3cca7; }
   :global([data-theme="dark"]) .cover { color: #f1eaf4; }
   :global([data-theme="dark"]) .cover p { color: #cec3d0; }
+  @media (max-width: 400px) {
+    .analytics-grid article { display: block; }
+    .analytics-grid img { width: 100%; margin-bottom: 12px; }
+  }
   @media (max-width: 760px) {
     .work-page { max-width: 520px; padding: 40px 20px 8px; }
     .intro { margin-bottom: 40px; }
