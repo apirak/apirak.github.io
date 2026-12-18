@@ -3,9 +3,10 @@ interface Props {
   title: string;
   description: string;
   image?: string;
+  lang?: string;
 }
 
-const { title, description, image } = Astro.props;
+const { title, description, image, lang = "th" } = Astro.props;
 const fullTitle = `${title} - Apirak Panatkool`;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const socialImage = image
@@ -14,7 +15,7 @@ const socialImage = image
 ---
 
 <!doctype html>
-<html lang="th">
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -48,7 +49,7 @@ const socialImage = image
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={socialImage} />
-    <meta property="og:locale" content="th_TH" />
+    <meta property="og:locale" content={lang === "en" ? "en_US" : "th_TH"} />
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image" />

@@ -91,6 +91,13 @@ export const figmaPlugins: Project[] = [
 
 export const miniProjects: Project[] = [
   {
+    title: "Pocket PDF",
+    description: "Make image-heavy PDFs smaller and easier to share.",
+    link: "/pocketpdf/",
+    image: "pocketpdf/app-icon.png",
+    color: "green",
+  },
+  {
     title: "URL to QR Code",
     description:
       "A simple tool to generate QR codes from URLs with customizable foreground and background colors. Download as PNG or SVG.",
