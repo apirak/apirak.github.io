@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { Check, FileText, Settings, X } from 'lucide-react'
 import { Stage } from '../stageshow/kit/stage'
 import type { Act } from '../stageshow/kit/act'
@@ -101,7 +101,20 @@ async function script(a: Act<S>) {
   await a.wait(500)
 }
 
+// The site sets data-theme on <html>; the demo follows it, also when toggled.
+function useSiteDark() {
+  const read = () => document.documentElement.dataset.theme === 'dark'
+  const [dark, setDark] = useState(read)
+  useEffect(() => {
+    const mo = new MutationObserver(() => setDark(read()))
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
+    return () => mo.disconnect()
+  }, [])
+  return dark
+}
+
 export default function PocketDemo() {
+  const dark = useSiteDark()
   return (
     <div role="img" aria-label={`Pocket PDF demo: a presentation PDF is dragged into the app, compressed, and shown ready at ${AFTER}, down from ${BEFORE}.`}>
       <Stage<S>
@@ -113,6 +126,7 @@ export default function PocketDemo() {
         script={script}
         accent="#0a7aff"
         greys="cool"
+        theme={dark ? 'dark' : 'light'}
         cursor={{ at: { at: 'clear', x: 0.84, y: 0.72 } }}
         className="pp"
       >
@@ -131,7 +145,7 @@ export default function PocketDemo() {
               </div>
 
               <div className="pp-card" style={{ left: g.card.x, top: g.card.y, width: g.card.w, height: g.card.h }}>
-                <Tunnel phase={s.phase} className="pp-tunnel" />
+                <Tunnel phase={s.phase} dark={dark} className="pp-tunnel" />
 
                 <div className="pp-head">
                   <span className="pp-round">

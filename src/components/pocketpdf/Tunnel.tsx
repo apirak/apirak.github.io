@@ -3,7 +3,7 @@ import { useReducedMotion } from '../stageshow/kit/reduced-motion'
 
 // The card background of the Pocket PDF app: a tunnel of thin cables with
 // pulses of light that travel toward its center. Ported from the app's
-// CardBackground.metal (light mode only) and its TunnelClock: full speed while
+// CardBackground.metal (its dark mode is approximated here) and its TunnelClock: full speed while
 // the app waits for files, nearly stopped while it compresses, stopped behind
 // the result. Without WebGL the canvas stays empty and the card is plain.
 
@@ -14,7 +14,7 @@ const VERT = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'
 const FRAG = `
 precision highp float;
 uniform vec2 uSize;
-uniform float uDpr, uTime, uDrift;
+uniform float uDpr, uTime, uDrift, uDark;
 const float TAU = 6.2831853;
 const float COUNT = 40.0;
 const float WIDTH = 0.775;
@@ -112,15 +112,19 @@ void main() {
   float haze = clamp(length(glow) * 0.12, 0.0, 0.25);
   float ink = clamp(hairline + stroke + haze, 0.0, 1.0) * fade;
   vec3 tone = mix(inkOf(CABLE, 0.3), inkOf(PULSE, 0.16), clamp(stroke + haze * 2.0, 0.0, 1.0));
-  gl_FragColor = vec4(tone * ink, ink);
+  // Dark appearance: the cables are light on the card instead of ink on it.
+  vec3 light = mix(CABLE * 0.55, mix(PULSE, vec3(1.0), 0.45), clamp(stroke + haze * 2.0, 0.0, 1.0));
+  gl_FragColor = vec4(mix(tone, light, uDark) * ink, ink);
 }`
 
-export function Tunnel({ phase, className }: { phase: TunnelPhase; className?: string }) {
+export function Tunnel({ phase, dark = false, className }: { phase: TunnelPhase; dark?: boolean; className?: string }) {
   const ref = useRef<HTMLCanvasElement>(null)
   const still = useReducedMotion()
   const speed = useRef(SPEED[phase])
   const wake = useRef<() => void>(() => {})
   speed.current = SPEED[phase]
+  const isDark = useRef(dark)
+  isDark.current = dark
 
   useEffect(() => {
     const canvas = ref.current!
@@ -142,7 +146,7 @@ export function Tunnel({ phase, className }: { phase: TunnelPhase; className?: s
     gl.enableVertexAttribArray(0)
     gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0)
     const uniform = (name: string) => gl.getUniformLocation(program, name)
-    const [uSize, uDpr, uTime, uDrift] = ['uSize', 'uDpr', 'uTime', 'uDrift'].map(uniform)
+    const [uSize, uDpr, uTime, uDrift, uDark] = ['uSize', 'uDpr', 'uTime', 'uDrift', 'uDark'].map(uniform)
 
     // Two device pixels per point at most: the lines are soft, and phones stay cool.
     const dpr = Math.min(window.devicePixelRatio || 1, 2)
@@ -165,6 +169,7 @@ export function Tunnel({ phase, className }: { phase: TunnelPhase; className?: s
       gl.uniform1f(uDpr, dpr)
       gl.uniform1f(uTime, time)
       gl.uniform1f(uDrift, drift)
+      gl.uniform1f(uDark, isDark.current ? 1 : 0)
       gl.drawArrays(gl.TRIANGLES, 0, 3)
     }
     const tick = (now: number) => {
@@ -188,7 +193,11 @@ export function Tunnel({ phase, className }: { phase: TunnelPhase; className?: s
       frame = 0
       last = null
     }
-    wake.current = run
+    // Repaint first: a stopped or reduced-motion tunnel still has to change appearance.
+    wake.current = () => {
+      paint()
+      run()
+    }
 
     paint()
     run()
@@ -211,7 +220,7 @@ export function Tunnel({ phase, className }: { phase: TunnelPhase; className?: s
   }, [still])
 
   // A new phase eases the clock toward its speed, also from a full stop.
-  useEffect(() => wake.current(), [phase])
+  useEffect(() => wake.current(), [phase, dark])
 
   return <canvas ref={ref} className={className} data-dim={phase !== 'idle' || undefined} aria-hidden />
 }

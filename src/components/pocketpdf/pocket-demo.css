@@ -344,3 +344,37 @@
   background: var(--ss-accent);
   color: #fff;
 }
+
+/* ---- Dark appearance: follows the site's theme, colors from the app's dark screenshots ---- */
+
+.pp .ss-stage[data-theme="dark"] {
+  background: #14201d;
+  --pp-quiet: #98a09e;
+}
+
+.pp .ss-stage[data-theme="dark"] .pp-card {
+  background: #1d1f1e;
+}
+
+.pp .ss-stage[data-theme="dark"] .pp-round {
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.16), 0 1px 4px rgba(0, 0, 0, 0.3);
+  color: #f2f2f3;
+}
+
+.pp .ss-stage[data-theme="dark"] .pp-link {
+  color: #4a9cff;
+}
+
+.pp .ss-stage[data-theme="dark"] .pp-doc {
+  color: #8a908e;
+  fill: #e8e8e8;
+}
+
+.pp .ss-stage[data-theme="dark"] .pp-meter {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.pp .ss-stage[data-theme="dark"] .pp-foot {
+  border-top-color: rgba(255, 255, 255, 0.14);
+}
